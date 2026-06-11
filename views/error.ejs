@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<div class="glass-card-header text-center py-5">
+  <div class="mx-auto rounded-circle d-flex align-items-center justify-content-center text-white mb-4" style="width: 70px; height: 70px; background-color: rgba(239, 68, 68, 0.15); border: 2px solid var(--danger);">
+    <i class="fas fa-triangle-exclamation fa-2x" style="color: var(--danger);"></i>
+  </div>
+  <h2 class="fw-bold"><%= typeof title !== 'undefined' ? title : 'An Error Occurred' %></h2>
+  <p class="text-muted mt-2" style="font-size: 0.95rem; line-height: 1.4; max-width: 380px; margin: 0 auto;">
+    <%= typeof message !== 'undefined' ? message : 'The requested operation could not be completed successfully. Please verify your system parameters.' %>
+  </p>
+</div>
+
+<div class="glass-card-body text-center pt-0 pb-5">
+  <a href="/auth/login" class="btn btn-outline-secondary px-4 py-2 rounded-pill" style="font-size: 0.9rem; border-color: var(--glass-border); color: var(--text-main); font-weight: 500;">
+    <i class="fas fa-arrow-left me-2"></i>Return to Login
+  </a>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,96 @@
+<%- include('partials/header') %>
+
+<div class="glass-card-header">
+  <h2>Create Secure Account</h2>
+  <p class="text-muted mb-0" style="color: var(--text-muted);">Sign up to establish your secure credential session</p>
+</div>
+
+<div class="glass-card-body">
+  <!-- Inline Validation Errors -->
+  <% if (locals.errors && errors.length > 0) { %>
+    <div class="alert alert-danger rounded-3 p-3 mb-4" style="background-color: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.2); color: var(--danger);">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <i class="fas fa-triangle-exclamation"></i>
+        <strong style="font-size: 0.95rem;">Please correct the following:</strong>
+      </div>
+      <ul class="mb-0 ps-3" style="font-size: 0.9rem;">
+        <% errors.forEach(function(error) { %>
+          <li><%= error.msg %></li>
+        <% }); %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="/auth/register" method="POST" class="needs-validation" novalidate>
+    <!-- CSRF Protection Token -->
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <!-- Name Field -->
+    <div class="form-group">
+      <label for="name" class="form-label">Full Name</label>
+      <div class="input-icon-wrapper">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" name="name" id="name" class="form-control-custom" placeholder="John Doe" value="<%= locals.data && data.name ? data.name : '' %>" required autocomplete="name">
+      </div>
+    </div>
+
+    <!-- Email Field -->
+    <div class="form-group">
+      <label for="email" class="form-label">Email Address</label>
+      <div class="input-icon-wrapper">
+        <i class="fas fa-envelope input-icon"></i>
+        <input type="email" name="email" id="email" class="form-control-custom" placeholder="you@domain.com" value="<%= locals.data && data.email ? data.email : '' %>" required autocomplete="email">
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+      <label for="passwordRegister" class="form-label">Password</label>
+      <div class="input-icon-wrapper">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" name="password" id="passwordRegister" class="form-control-custom" placeholder="••••••••" required autocomplete="new-password">
+        <i class="fas fa-eye password-toggle-icon" data-target="passwordRegister"></i>
+      </div>
+    </div>
+
+    <!-- Dynamic Password Strength UI -->
+    <div class="strength-meter-container">
+      <div class="strength-meter-bar">
+        <div class="strength-bar-fill" id="strengthBarFill"></div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-2" style="font-size: 0.8rem;">
+        <span class="text-muted">Password Strength:</span>
+        <span class="fw-bold" id="strengthFeedback">Enter a password</span>
+      </div>
+      <ul class="strength-checklist">
+        <li class="strength-item" id="req-length"><i class="far fa-circle me-1"></i>At least 8 characters</li>
+        <li class="strength-item" id="req-uppercase"><i class="far fa-circle me-1"></i>One uppercase letter</li>
+        <li class="strength-item" id="req-lowercase"><i class="far fa-circle me-1"></i>One lowercase letter</li>
+        <li class="strength-item" id="req-number"><i class="far fa-circle me-1"></i>One number</li>
+        <li class="strength-item" id="req-special"><i class="far fa-circle me-1"></i>One special character</li>
+      </ul>
+    </div>
+
+    <!-- Confirm Password Field -->
+    <div class="form-group">
+      <label for="confirmPassword" class="form-label">Confirm Password</label>
+      <div class="input-icon-wrapper">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" name="confirmPassword" id="confirmPassword" class="form-control-custom" placeholder="••••••••" required autocomplete="new-password">
+        <i class="fas fa-eye password-toggle-icon" data-target="confirmPassword"></i>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn-primary-custom mt-3">
+      <i class="fas fa-user-plus me-2"></i>Create Account
+    </button>
+  </form>
+
+  <div class="text-center mt-4" style="font-size: 0.9rem;">
+    <span class="text-muted">Already have an account?</span>
+    <a href="/auth/login" class="fw-semibold text-indigo ms-1" style="color: var(--primary); text-decoration: none;">Sign In</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
